@@ -1,3 +1,4 @@
+use rune::Key;
 use std::time::Instant;
 
 // mods
@@ -15,6 +16,7 @@ pub struct State {
     pub is_break: bool,
     pub work_duration: u16,
     pub break_duration: u16,
+    pub pressed_key: Option<Key>,
     pub theme: Theme,
 }
 
@@ -27,6 +29,7 @@ pub fn initial_state() -> State {
         is_break: false,
         work_duration: DEFAULT_WORK_DURATION,
         break_duration: DEFAULT_BREAK_DURATION,
+        pressed_key: None,
         theme: dark_theme(),
     };
 }

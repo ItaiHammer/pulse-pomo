@@ -33,13 +33,22 @@ pub fn update_timer(s: &mut State) {
     }
 }
 
-pub fn start_timer(s: &mut State) {
+pub fn toggle_timer(s: &mut State, tx: &mut Tx) {
+    if s.is_running {
+        pause_timer(s);
+    } else if s.remaining_seconds > 0 {
+        start_timer(s);
+        tx.request_poll();
+    }
+}
+
+fn start_timer(s: &mut State) {
     s.starting_seconds = s.remaining_seconds;
     s.started_at = Some(Instant::now());
     s.is_running = true;
 }
 
-pub fn pause_timer(s: &mut State) {
+fn pause_timer(s: &mut State) {
     update_timer(s);
     s.started_at = None;
     s.is_running = false;
