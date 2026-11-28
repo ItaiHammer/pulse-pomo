@@ -1,31 +1,31 @@
 use rune::Key;
-use std::time::Instant;
+use std::time::{Duration, Instant};
 
 // mods
 use crate::theme::{Theme, dark_theme};
 
 // constants
-pub const DEFAULT_WORK_DURATION: u16 = 25 * 60; // 25 min; in seconds
-pub const DEFAULT_BREAK_DURATION: u16 = 5 * 60; // 5 min; in seconds
+pub const DEFAULT_WORK_DURATION: u64 = 25 * 60; // 25 min; in seconds
+pub const DEFAULT_BREAK_DURATION: u64 = 5 * 60; // 5 min; in seconds
 
 pub struct State {
-    pub remaining_seconds: u16,
-    pub starting_seconds: u16,
-    pub started_at: Option<Instant>,
-    pub is_running: bool,
+    pub duration_seconds: u64,       // total duration of the current block
+    pub elapsed: Duration,           // accumulated time
+    pub started_at: Option<Instant>, // when the timer was last started/resumed
+    pub last_displayed_second: u64,
     pub is_break: bool,
-    pub work_duration: u16,
-    pub break_duration: u16,
+    pub work_duration: u64,
+    pub break_duration: u64,
     pub pressed_key: Option<Key>,
     pub theme: Theme,
 }
 
 pub fn initial_state() -> State {
     return State {
-        remaining_seconds: DEFAULT_WORK_DURATION, // for only uses default; will add custom options later
-        starting_seconds: 0,                      // abitrary
+        duration_seconds: DEFAULT_WORK_DURATION, // for now only uses default; will add custom options later
+        elapsed: Duration::from_secs(0),
         started_at: None,
-        is_running: false,
+        last_displayed_second: DEFAULT_WORK_DURATION,
         is_break: false,
         work_duration: DEFAULT_WORK_DURATION,
         break_duration: DEFAULT_BREAK_DURATION,

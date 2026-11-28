@@ -2,21 +2,19 @@ use rune::{Color, El, el, row};
 
 // mods
 use crate::state::State;
+use crate::timer::get_elapsed;
 
 fn pct_to_squares(sqrs: f32, pct: f32) -> i32 {
     return (sqrs * pct / 100.0).floor() as i32;
 }
 
 fn get_pct_progress(s: &State) -> f32 {
-    let duration: u16 = if s.is_break {
-        s.break_duration
-    } else {
-        s.work_duration
-    };
+    let duration: u64 = s.duration_seconds;
+    let elapsed: u64 = get_elapsed(s).as_secs();
 
-    let pct: f32 = (1.0 - s.remaining_seconds as f32 / duration as f32) * 100.0;
+    let pct: f32 = (elapsed as f32 / duration as f32) * 100.0;
 
-    return pct;
+    return pct.min(100.0);
 }
 
 pub fn progress_bar(s: &State) -> El {
@@ -39,6 +37,7 @@ pub fn progress_bar(s: &State) -> El {
         } else {
             s.theme.muted
         };
+
         let sqr: El = el().size(sqr_w, total_h).radius(2.0).fill(fill);
 
         bar = bar.child(sqr)

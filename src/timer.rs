@@ -4,54 +4,70 @@ use std::time::{Duration, Instant};
 // mods
 use crate::state::State;
 
-pub fn poll(s: &mut State, _: f64, tx: &mut Tx) -> bool {
-    let old = s.remaining_seconds;
+pub fn is_running(s: &State) -> bool {
+    return s.started_at.is_some();
+}
 
-    update_timer(s);
+pub fn get_elapsed(s: &State) -> Duration {
+    // accumulated time + time since the timer was last resumed
 
-    if s.is_running {
-        tx.wake_after(Duration::from_millis(250));
+    if let Some(inst) = s.started_at {
+        return s.elapsed + inst.elapsed();
     }
 
-    return old != s.remaining_seconds;
+    return s.elapsed;
+}
+
+pub fn get_remaining(s: &State) -> u64 {
+    let elapsed: u64 = get_elapsed(s).as_secs();
+
+    return s.duration_seconds.saturating_sub(elapsed);
+}
+
+pub fn poll(s: &mut State, _: f64, tx: &mut Tx) -> bool {
+    if is_running(s) {
+        update_timer(s);
+
+        if is_running(s) {
+            tx.wake_after(Duration::from_millis(250));
+        }
+    }
+
+    let remaining: u64 = get_remaining(s);
+    let changed: bool = remaining != s.last_displayed_second;
+
+    s.last_displayed_second = remaining;
+
+    return changed;
 }
 
 pub fn update_timer(s: &mut State) {
-    // updates the timer state variable
+    // checks whether the timer has run out of time
 
-    if let Some(inst) = s.started_at {
-        let elapsed: u64 = inst.elapsed().as_secs();
-        let remaining: u64 = (s.starting_seconds as u64).saturating_sub(elapsed);
-
-        s.remaining_seconds = remaining as u16;
-
-        if (s.remaining_seconds == 0) {
-            // ran out of time
-            s.is_running = false;
-            s.started_at = None;
-        }
+    if get_elapsed(s).as_secs() >= s.duration_seconds {
+        // ran out of time; will implement overtime later
+        s.elapsed = Duration::from_secs(s.duration_seconds);
+        s.started_at = None;
     }
 }
 
 pub fn toggle_timer(s: &mut State, tx: &mut Tx) {
-    if s.is_running {
+    if is_running(s) {
         pause_timer(s);
-    } else if s.remaining_seconds > 0 {
+    } else if get_remaining(s) > 0 {
         start_timer(s);
         tx.request_poll();
     }
 }
 
 fn start_timer(s: &mut State) {
-    s.starting_seconds = s.remaining_seconds;
     s.started_at = Some(Instant::now());
-    s.is_running = true;
 }
 
 fn pause_timer(s: &mut State) {
-    update_timer(s);
+    // save the total elapsed time before removing the starting reference
+    s.elapsed = get_elapsed(s);
     s.started_at = None;
-    s.is_running = false;
 }
 
 pub fn reset_timer(s: &mut State) {
@@ -61,10 +77,10 @@ pub fn reset_timer(s: &mut State) {
         s.work_duration
     };
 
-    s.remaining_seconds = duration;
-    s.starting_seconds = duration;
+    s.duration_seconds = duration;
+    s.elapsed = Duration::from_secs(0);
 
-    s.started_at = if s.is_running {
+    s.started_at = if is_running(s) {
         Some(Instant::now())
     } else {
         None
@@ -72,7 +88,8 @@ pub fn reset_timer(s: &mut State) {
 }
 
 pub fn add_minute(s: &mut State) {
-    let seconds_to_add: u16 = ((60 * 60) - s.remaining_seconds).min(60); // can't go more than an hour (60 secs * 60 min)
-    s.remaining_seconds += seconds_to_add;
-    s.starting_seconds += seconds_to_add;
+    // can't go more than an hour (60 secs * 60 min)
+    let seconds_to_add: u64 = (60 * 60u64).saturating_sub(s.duration_seconds).min(60);
+
+    s.duration_seconds += seconds_to_add;
 }

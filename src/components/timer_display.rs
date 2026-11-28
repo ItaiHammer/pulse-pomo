@@ -2,11 +2,13 @@ use rune::{El, Family, TextStyle, text};
 
 // mods
 use crate::state::State;
+use crate::timer::get_remaining;
 
 pub fn timer_display(s: &State) -> El {
     // live values
-    let minutes: u16 = s.remaining_seconds / 60;
-    let seconds: u16 = s.remaining_seconds % 60;
+    let remaining: u64 = get_remaining(s);
+    let minutes: u64 = remaining / 60;
+    let seconds: u64 = remaining % 60;
 
     // timer text
     let timer_text_style: TextStyle = TextStyle::new(75.9, 500.0)

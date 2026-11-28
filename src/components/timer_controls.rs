@@ -1,10 +1,10 @@
-use rune::{El, Icon, Tx, row};
+use rune::{El, Icon, row};
 
 // mods
 use crate::components::button::{icon_button, text_button};
 use crate::icons::{PAUSE_ICON, PLAY_ICON, RESET_ICON, SKIP_ICON};
 use crate::state::State;
-use crate::timer::{add_minute, reset_timer, toggle_timer};
+use crate::timer::{add_minute, is_running, reset_timer, toggle_timer};
 
 pub fn timer_controls(s: &State) -> El {
     // +1 min button
@@ -13,13 +13,13 @@ pub fn timer_controls(s: &State) -> El {
     });
 
     // start/pause button
-    let toggle_icon: &'static Icon = if s.is_running {
+    let toggle_icon: &'static Icon = if is_running(s) {
         &PAUSE_ICON
     } else {
         &PLAY_ICON
     };
 
-    let toggle_label = if s.is_running { "Pause" } else { "Start" };
+    let toggle_label = if is_running(s) { "Pause" } else { "Start" };
 
     let toggle_button =
         text_button(&s.theme, toggle_label, Some(toggle_icon)).on_press_tx(toggle_timer);
