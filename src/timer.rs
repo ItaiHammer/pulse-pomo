@@ -21,40 +21,34 @@ pub fn get_elapsed(s: &State) -> Duration {
 pub fn get_remaining(s: &State) -> u64 {
     let elapsed: u64 = get_elapsed(s).as_secs();
 
+    // planned duration - actual elapsed time
+    // saturating_sub prevents remaining time from going below 0
     return s.duration_seconds.saturating_sub(elapsed);
 }
 
 pub fn poll(s: &mut State, _: f64, tx: &mut Tx) -> bool {
     if is_running(s) {
-        update_timer(s);
-
-        if is_running(s) {
-            tx.wake_after(Duration::from_millis(250));
-        }
+        tx.wake_after(Duration::from_millis(250));
     }
 
-    let remaining: u64 = get_remaining(s);
-    let changed: bool = remaining != s.last_displayed_second;
+    let elapsed: u64 = get_elapsed(s).as_secs();
+    let changed: bool = elapsed != s.last_displayed_second;
 
-    s.last_displayed_second = remaining;
+    s.last_displayed_second = elapsed;
+
+    // rune doesn't animate polling updates by default
+    // enable animations when the time changes
+    if changed {
+        tx.animated();
+    }
 
     return changed;
-}
-
-pub fn update_timer(s: &mut State) {
-    // checks whether the timer has run out of time
-
-    if get_elapsed(s).as_secs() >= s.duration_seconds {
-        // ran out of time; will implement overtime later
-        s.elapsed = Duration::from_secs(s.duration_seconds);
-        s.started_at = None;
-    }
 }
 
 pub fn toggle_timer(s: &mut State, tx: &mut Tx) {
     if is_running(s) {
         pause_timer(s);
-    } else if get_remaining(s) > 0 {
+    } else {
         start_timer(s);
         tx.request_poll();
     }
@@ -92,4 +86,12 @@ pub fn add_minute(s: &mut State) {
     let seconds_to_add: u64 = (60 * 60u64).saturating_sub(s.duration_seconds).min(60);
 
     s.duration_seconds += seconds_to_add;
+}
+
+pub fn get_overtime(s: &State) -> u64 {
+    let elapsed: u64 = get_elapsed(s).as_secs();
+
+    // actual elapsed time - planned duration
+    // saturating_sub keeps overtime at 0 until we exceed the duration
+    return elapsed.saturating_sub(s.duration_seconds);
 }
