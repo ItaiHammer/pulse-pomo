@@ -4,7 +4,7 @@ use rune::{El, Icon, row};
 use crate::components::button::{icon_button, text_button};
 use crate::icons::{PAUSE_ICON, PLAY_ICON, RESET_ICON, SKIP_ICON};
 use crate::state::State;
-use crate::timer::{add_minute, is_running, reset_timer, toggle_timer};
+use crate::timer::{add_minute, is_running, next_block, reset_timer, toggle_timer};
 
 pub fn timer_controls(s: &State) -> El {
     // +1 min button
@@ -30,7 +30,7 @@ pub fn timer_controls(s: &State) -> El {
     });
 
     // skip button
-    let skip_button = icon_button(&s.theme, &SKIP_ICON);
+    let skip_button = icon_button(&s.theme, &SKIP_ICON).on_press_tx(next_block);
 
     // Controls container
     row()
