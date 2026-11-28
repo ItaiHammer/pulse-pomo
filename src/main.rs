@@ -12,7 +12,7 @@ use timer::poll;
 mod icons;
 
 mod components;
-use components::{timer_controls, timer_display};
+use components::{progress_bar, timer_controls, timer_display};
 
 // app
 fn main() {
@@ -25,6 +25,7 @@ fn main() {
 
 fn view(s: &State, _: &mut Cx<State>) -> El {
     let timer_display: El = timer_display(s);
+    let progress_bar: El = progress_bar(s);
     let timer_controls: El = timer_controls(s);
 
     // root
@@ -34,6 +35,7 @@ fn view(s: &State, _: &mut Cx<State>) -> El {
         .center()
         .gap(16.0)
         .child(timer_display)
+        .child(progress_bar)
         .child(timer_controls)
         .fill(s.theme.background);
 
