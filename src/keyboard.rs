@@ -4,7 +4,7 @@ use std::sync::LazyLock;
 // mods
 use crate::state::State;
 
-use crate::timer::{add_minute, reset_timer, toggle_timer};
+use crate::timer::{add_minute, next_block, reset_timer, toggle_timer};
 
 pub struct Shortcut {
     pub key: Key,
@@ -35,6 +35,13 @@ pub static SHORTCUTS: LazyLock<Vec<Shortcut>> = LazyLock::new(|| {
             keycap: "←",
             label: "Reset",
             action: |s, _tx| reset_timer(s),
+        },
+        // s key -> skip
+        Shortcut {
+            key: Key::Text(String::from("s")),
+            keycap: "S",
+            label: "Skip",
+            action: next_block,
         },
     ]
 });

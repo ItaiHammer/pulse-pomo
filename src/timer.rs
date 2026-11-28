@@ -66,7 +66,12 @@ fn pause_timer(s: &mut State) {
 
 pub fn reset_timer(s: &mut State) {
     let duration = if s.is_break {
-        s.break_duration
+        // accounting for 4th block extra break time
+        if s.block_number == 4 {
+            s.long_break_duration
+        } else {
+            s.break_duration
+        }
     } else {
         s.work_duration
     };
@@ -94,4 +99,27 @@ pub fn get_overtime(s: &State) -> u64 {
     // actual elapsed time - planned duration
     // saturating_sub keeps overtime at 0 until we exceed the duration
     return elapsed.saturating_sub(s.duration_seconds);
+}
+
+pub fn next_block(s: &mut State, tx: &mut Tx) {
+    if (!s.is_break) {
+        // currently working
+        s.is_break = true;
+    } else {
+        // currently on break
+        s.is_break = false;
+
+        if s.block_number == 4 {
+            // resetting
+            s.block_number = 1;
+        } else {
+            s.block_number += 1;
+        }
+    }
+
+    reset_timer(s);
+
+    // automatically starting count
+    start_timer(s);
+    tx.request_poll();
 }

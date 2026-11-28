@@ -7,6 +7,7 @@ use crate::theme::{Theme, dark_theme};
 // constants
 pub const DEFAULT_WORK_DURATION: u64 = 25 * 60; // 25 min; in seconds
 pub const DEFAULT_BREAK_DURATION: u64 = 5 * 60; // 5 min; in seconds
+pub const DEFAULT_LONG_BREAK_DURATION: u64 = 15 * 60; // 15 min; in seconds
 
 pub struct State {
     pub duration_seconds: u64,       // total duration of the current block
@@ -14,8 +15,10 @@ pub struct State {
     pub started_at: Option<Instant>, // when the timer was last started/resumed
     pub last_displayed_second: u64,
     pub is_break: bool,
+    pub block_number: u8,
     pub work_duration: u64,
     pub break_duration: u64,
+    pub long_break_duration: u64,
     pub pressed_key: Option<Key>,
     pub theme: Theme,
 }
@@ -27,8 +30,10 @@ pub fn initial_state() -> State {
         started_at: None,
         last_displayed_second: DEFAULT_WORK_DURATION,
         is_break: false,
+        block_number: 1,
         work_duration: DEFAULT_WORK_DURATION,
         break_duration: DEFAULT_BREAK_DURATION,
+        long_break_duration: DEFAULT_LONG_BREAK_DURATION,
         pressed_key: None,
         theme: dark_theme(),
     };

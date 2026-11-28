@@ -1,4 +1,4 @@
-use rune::{Curve, Easing, El, Family, TextStyle, col, text};
+use rune::{El, Family, TextStyle, col, text};
 
 // mods
 use crate::state::State;
@@ -12,8 +12,16 @@ pub fn timer_display(s: &State) -> El {
     let seconds: u64 = remaining % 60;
 
     // container
-    // container
     let container: El = col().center().gap(2.0);
+
+    // block indicator
+    let block_label = if s.is_break { "Break" } else { "Focus" };
+
+    let block_text_style: TextStyle = TextStyle::new(14.0, 400.0).family(Family::SystemMono);
+
+    let block_text: El = text(format!("{} Session {}/4", block_label, s.block_number))
+        .color(s.theme.secondary)
+        .font(block_text_style);
 
     // timer text
     let timer_text_style: TextStyle = TextStyle::new(75.9, 500.0)
@@ -35,5 +43,8 @@ pub fn timer_display(s: &State) -> El {
         // hide the overtime text without affecting the layout
         .opacity(if overtime > 0 { 1.0 } else { 0.0 });
 
-    return container.child(timer_text).child(overtime_text);
+    return container
+        .child(block_text)
+        .child(timer_text)
+        .child(overtime_text);
 }
