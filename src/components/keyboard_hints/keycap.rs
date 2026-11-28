@@ -22,5 +22,10 @@ pub fn keycap(t: &Theme, key: &str, pressed: bool) -> El {
         .radius(3.0)
         .fill(background)
         .center()
-        .child(label);
+        .child(label)
+        .motion(if pressed {
+            Spring::NONE
+        } else {
+            motion::SNAPPY
+        });
 }
