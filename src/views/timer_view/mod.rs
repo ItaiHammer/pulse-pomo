@@ -6,6 +6,7 @@ mod components;
 use components::{exit_button, mute_button, progress_bar, timer_controls, timer_display};
 
 use super::View;
+use crate::audio::toggle_mute;
 use crate::components::keyboard_hints;
 use crate::keyboard::{Shortcut, on_key_up};
 use crate::state::State;
@@ -61,6 +62,13 @@ static TIMER_SHORTCUTS: LazyLock<Vec<Shortcut>> = LazyLock::new(|| {
             action: |s, _tx| {
                 end_session(s);
             },
+        },
+        // m key -> toggle mute
+        Shortcut {
+            key: Key::Text(String::from("m")),
+            keycap: "M",
+            label: "Mute",
+            action: |s, _tx| toggle_mute(s),
         },
     ]
 });

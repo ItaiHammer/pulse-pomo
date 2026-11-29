@@ -23,9 +23,9 @@ use views::{View, get_active_view};
 
 // app
 fn main() {
-    let mut app = AppSpec::new("Pulse Pomodoro", (550.0, 700.0), initial_state, view);
+    let mut app = AppSpec::new("Pulse Pomodoro", (450.0, 700.0), initial_state, view);
 
-    app.min_size = Some((550.0, 500.0));
+    app.min_size = Some((400.0, 500.0));
 
     app.poll = Some(poll);
     app.on_key = Some(on_key);
