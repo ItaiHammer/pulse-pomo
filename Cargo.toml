@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+rodio = "0.23.0"
 rune = { git = "https://github.com/anomalyco/rune", rev = "df2e20e81fe3c0c5892f0ea37982dd44beb10bfb" }
 
 [patch.crates-io]

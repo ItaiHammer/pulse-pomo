@@ -17,6 +17,8 @@ use components::{keyboard_hints, progress_bar, timer_controls, timer_display};
 mod keyboard;
 use keyboard::{on_key, on_key_up};
 
+mod audio;
+
 // app
 fn main() {
     let mut app = AppSpec::new("Pulse Pomodoro", (480.0, 650.0), initial_state, view);

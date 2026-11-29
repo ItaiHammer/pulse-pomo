@@ -2,6 +2,7 @@ use rune::Tx;
 use std::time::{Duration, Instant};
 
 // mods
+use crate::audio::play_block_complete;
 use crate::state::State;
 
 pub fn is_running(s: &State) -> bool {
@@ -33,6 +34,11 @@ pub fn poll(s: &mut State, _: f64, tx: &mut Tx) -> bool {
 
     let elapsed: u64 = get_elapsed(s).as_secs();
     let changed: bool = elapsed != s.last_displayed_second;
+
+    // audio check for block complete
+    if s.last_displayed_second < s.duration_seconds && elapsed >= s.duration_seconds {
+        play_block_complete();
+    }
 
     s.last_displayed_second = elapsed;
 
