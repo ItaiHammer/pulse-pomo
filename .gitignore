@@ -1,1 +1,6 @@
 /target
+
+# Ableton files
+*.asd
+Desktop.ini
+sound-design/Backup/
