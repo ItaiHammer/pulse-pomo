@@ -19,7 +19,9 @@ use keyboard::{on_key, on_key_up};
 
 // app
 fn main() {
-    let mut app = AppSpec::new("Pulse Pomodoro", (400.0, 600.0), initial_state, view);
+    let mut app = AppSpec::new("Pulse Pomodoro", (480.0, 650.0), initial_state, view);
+
+    app.min_size = Some((480.0, 500.0));
 
     app.poll = Some(poll);
     app.on_key = Some(on_key);

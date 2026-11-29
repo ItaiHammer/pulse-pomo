@@ -1,10 +1,10 @@
 use rune::{El, Icon, row};
 
 // mods
-use crate::components::button::{icon_button, text_button};
-use crate::icons::{PAUSE_ICON, PLAY_ICON, RESET_ICON, SKIP_ICON};
+use crate::components::button::{icon_button, primary_text_button, text_button};
+use crate::icons::{PAUSE_ICON, PLAY_ICON, RESET_ICON, RIGHT_ARROW_ICON, SKIP_ICON};
 use crate::state::State;
-use crate::timer::{add_minute, is_running, next_block, reset_timer, toggle_timer};
+use crate::timer::{add_minute, get_remaining, is_running, next_block, reset_timer, toggle_timer};
 
 pub fn timer_controls(s: &State) -> El {
     // +1 min button
@@ -21,8 +21,19 @@ pub fn timer_controls(s: &State) -> El {
 
     let toggle_label = if is_running(s) { "Pause" } else { "Start" };
 
-    let toggle_button =
-        text_button(&s.theme, toggle_label, Some(toggle_icon)).on_press_tx(toggle_timer);
+    // start/pause or next block button
+    let toggle_button: El = if get_remaining(s) == 0 {
+        // prompt the user to move on once the block is completed
+        let next_label = if s.is_break {
+            "Begin Focus"
+        } else {
+            "Begin Break"
+        };
+
+        primary_text_button(&s.theme, next_label, Some(&RIGHT_ARROW_ICON)).on_press_tx(next_block)
+    } else {
+        text_button(&s.theme, toggle_label, Some(toggle_icon)).on_press_tx(toggle_timer)
+    };
 
     // reset button
     let reset_button = icon_button(&s.theme, &RESET_ICON).on_press(|s: &mut State| {

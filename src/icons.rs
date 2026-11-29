@@ -34,3 +34,11 @@ pub static RESET_ICON: Icon = Icon {
     view: DEFAULT_ICON_VIEW_SIZE,
     body: RESET_SVG,
 };
+
+// right arrow icon
+const RIGHT_ARROW_SVG: &str = include_str!("assets/icons/right-arrow.svg");
+pub static RIGHT_ARROW_ICON: Icon = Icon {
+    name: "right-arrow",
+    view: DEFAULT_ICON_VIEW_SIZE,
+    body: RIGHT_ARROW_SVG,
+};

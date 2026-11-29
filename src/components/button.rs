@@ -1,4 +1,4 @@
-use rune::{El, Family, Icon, TextStyle, el, icon, row, text};
+use rune::{Color, El, Family, Icon, TextStyle, el, icon, row, text};
 
 // mods
 use crate::icons::DEFAULT_ICON_SIZE;
@@ -18,22 +18,36 @@ fn base_button(t: &Theme) -> El {
     return button_element;
 }
 
-pub fn text_button(t: &Theme, label: &str, i: Option<&'static Icon>) -> El {
+fn colored_text_button(
+    t: &Theme,
+    label: &str,
+    i: Option<&'static Icon>,
+    background: Color,
+    foreground: Color,
+) -> El {
     let style: TextStyle = TextStyle::new(15.0, 400.0).family(Family::SystemMono);
 
-    let mut button_element: El = base_button(t);
+    let mut button_element: El = base_button(t).fill(background);
 
     // if icon exists, add it to the button
     if let Some(value) = i {
-        let icon_element: El = icon(&value, DEFAULT_ICON_SIZE).color(t.primary);
+        let icon_element: El = icon(&value, DEFAULT_ICON_SIZE).color(foreground);
         button_element = button_element.child(icon_element);
     }
 
     // adding text
-    let text_element: El = text(label).color(t.primary).font(style);
+    let text_element: El = text(label).color(foreground).font(style);
     button_element = button_element.child(text_element);
 
     return button_element;
+}
+
+pub fn text_button(t: &Theme, label: &str, i: Option<&'static Icon>) -> El {
+    return colored_text_button(t, label, i, t.surface, t.primary);
+}
+
+pub fn primary_text_button(t: &Theme, label: &str, i: Option<&'static Icon>) -> El {
+    return colored_text_button(t, label, i, t.primary, t.background);
 }
 
 pub fn icon_button(t: &Theme, i: &'static Icon) -> El {

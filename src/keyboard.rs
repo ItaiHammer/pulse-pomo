@@ -4,7 +4,7 @@ use std::sync::LazyLock;
 // mods
 use crate::state::State;
 
-use crate::timer::{add_minute, next_block, reset_timer, toggle_timer};
+use crate::timer::{add_minute, get_remaining, next_block, reset_timer, toggle_timer};
 
 pub struct Shortcut {
     pub key: Key,
@@ -42,6 +42,18 @@ pub static SHORTCUTS: LazyLock<Vec<Shortcut>> = LazyLock::new(|| {
             keycap: "S",
             label: "Skip",
             action: next_block,
+        },
+        // enter key -> continue to the next block
+        Shortcut {
+            key: Key::Enter,
+            keycap: "Enter",
+            label: "Next",
+            action: |s, tx| {
+                // only continue if the current block is complete
+                if get_remaining(s) == 0 {
+                    next_block(s, tx);
+                }
+            },
         },
     ]
 });
