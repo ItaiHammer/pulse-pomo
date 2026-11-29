@@ -12,7 +12,7 @@ use timer::poll;
 mod icons;
 
 mod components;
-use components::{keyboard_hints, progress_bar, timer_controls, timer_display};
+use components::{keyboard_hints, mute_button, progress_bar, timer_controls, timer_display};
 
 mod keyboard;
 use keyboard::{on_key, on_key_up};
@@ -36,6 +36,7 @@ fn view(s: &State, _: &mut Cx<State>) -> El {
     let progress_bar: El = progress_bar(s);
     let timer_controls: El = timer_controls(s);
     let keyboard_hints: El = keyboard_hints(s).pin(Some(0.0), None, Some(0.0), Some(24.0));
+    let mute_button: El = mute_button(s).pin(None, Some(24.0), Some(24.0), None);
 
     // root
     let root: El = col()
@@ -44,6 +45,7 @@ fn view(s: &State, _: &mut Cx<State>) -> El {
         .h_full()
         .center()
         .gap(16.0)
+        .child(mute_button)
         .child(timer_display)
         .child(progress_bar)
         .child(timer_controls)

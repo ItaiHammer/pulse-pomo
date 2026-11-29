@@ -2,7 +2,7 @@ use rune::Tx;
 use std::time::{Duration, Instant};
 
 // mods
-use crate::audio::play_block_complete;
+use crate::audio::{BLOCK_COMPLETE_SFX, play_sfx};
 use crate::state::State;
 
 pub fn is_running(s: &State) -> bool {
@@ -37,7 +37,7 @@ pub fn poll(s: &mut State, _: f64, tx: &mut Tx) -> bool {
 
     // audio check for block complete
     if s.last_displayed_second < s.duration_seconds && elapsed >= s.duration_seconds {
-        play_block_complete();
+        play_sfx(s, BLOCK_COMPLETE_SFX);
     }
 
     s.last_displayed_second = elapsed;

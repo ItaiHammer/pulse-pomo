@@ -2,10 +2,12 @@ use rune::Key;
 use std::time::{Duration, Instant};
 
 // mods
+use crate::audio::{DEFAULT_MUTED, DEFAULT_SFX_VOLUME, DEFAULT_VOLUME};
 use crate::theme::{Theme, dark_theme};
 
 // constants
-pub const DEFAULT_WORK_DURATION: u64 = 25 * 60; // 25 min; in seconds
+// pub const DEFAULT_WORK_DURATION: u64 = 25 * 60; // 25 min; in seconds
+pub const DEFAULT_WORK_DURATION: u64 = 10; // 25 min; in seconds
 pub const DEFAULT_BREAK_DURATION: u64 = 5 * 60; // 5 min; in seconds
 pub const DEFAULT_LONG_BREAK_DURATION: u64 = 15 * 60; // 15 min; in seconds
 
@@ -20,6 +22,9 @@ pub struct State {
     pub break_duration: u64,
     pub long_break_duration: u64,
     pub pressed_key: Option<Key>,
+    pub is_muted: bool,
+    pub volume: f32,
+    pub sfx_volume: f32,
     pub theme: Theme,
 }
 
@@ -35,6 +40,9 @@ pub fn initial_state() -> State {
         break_duration: DEFAULT_BREAK_DURATION,
         long_break_duration: DEFAULT_LONG_BREAK_DURATION,
         pressed_key: None,
+        is_muted: DEFAULT_MUTED,
+        volume: DEFAULT_VOLUME,
+        sfx_volume: DEFAULT_SFX_VOLUME,
         theme: dark_theme(),
     };
 }

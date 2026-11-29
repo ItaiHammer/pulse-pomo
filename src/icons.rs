@@ -42,3 +42,19 @@ pub static RIGHT_ARROW_ICON: Icon = Icon {
     view: DEFAULT_ICON_VIEW_SIZE,
     body: RIGHT_ARROW_SVG,
 };
+
+// volume icon
+const VOLUME_SVG: &str = include_str!("assets/icons/volume.svg");
+pub static VOLUME_ICON: Icon = Icon {
+    name: "volume",
+    view: DEFAULT_ICON_VIEW_SIZE,
+    body: VOLUME_SVG,
+};
+
+// mute icon
+const MUTE_SVG: &str = include_str!("assets/icons/mute.svg");
+pub static MUTE_ICON: Icon = Icon {
+    name: "mute",
+    view: DEFAULT_ICON_VIEW_SIZE,
+    body: MUTE_SVG,
+};
