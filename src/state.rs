@@ -5,8 +5,7 @@ use std::time::{Duration, Instant};
 use crate::theme::{Theme, dark_theme};
 
 // constants
-// pub const DEFAULT_WORK_DURATION: u64 = 25 * 60; // 25 min; in seconds
-pub const DEFAULT_WORK_DURATION: u64 = 10; // 25 min; in seconds
+pub const DEFAULT_WORK_DURATION: u64 = 25 * 60; // 25 min; in seconds
 pub const DEFAULT_BREAK_DURATION: u64 = 5 * 60; // 5 min; in seconds
 pub const DEFAULT_LONG_BREAK_DURATION: u64 = 15 * 60; // 15 min; in seconds
 
