@@ -2,7 +2,6 @@ use rune::Tx;
 use std::time::{Duration, Instant};
 
 // mods
-use crate::audio::{BLOCK_COMPLETE_SFX, play_sfx};
 use crate::state::State;
 
 pub fn is_running(s: &State) -> bool {
@@ -27,28 +26,12 @@ pub fn get_remaining(s: &State) -> u64 {
     return s.duration_seconds.saturating_sub(elapsed);
 }
 
-pub fn poll(s: &mut State, _: f64, tx: &mut Tx) -> bool {
-    if is_running(s) {
-        tx.wake_after(Duration::from_millis(250));
-    }
-
+pub fn get_overtime(s: &State) -> u64 {
     let elapsed: u64 = get_elapsed(s).as_secs();
-    let changed: bool = elapsed != s.last_displayed_second;
 
-    // audio check for block complete
-    if s.last_displayed_second < s.duration_seconds && elapsed >= s.duration_seconds {
-        play_sfx(s, BLOCK_COMPLETE_SFX);
-    }
-
-    s.last_displayed_second = elapsed;
-
-    // rune doesn't animate polling updates by default
-    // enable animations when the time changes
-    if changed {
-        tx.animated();
-    }
-
-    return changed;
+    // actual elapsed time - planned duration
+    // saturating_sub keeps overtime at 0 until we exceed the duration
+    return elapsed.saturating_sub(s.duration_seconds);
 }
 
 pub fn toggle_timer(s: &mut State, tx: &mut Tx) {
@@ -60,7 +43,7 @@ pub fn toggle_timer(s: &mut State, tx: &mut Tx) {
     }
 }
 
-fn start_timer(s: &mut State) {
+pub(super) fn start_timer(s: &mut State) {
     s.started_at = Some(Instant::now());
 }
 
@@ -97,35 +80,4 @@ pub fn add_minute(s: &mut State) {
     let seconds_to_add: u64 = (60 * 60u64).saturating_sub(s.duration_seconds).min(60);
 
     s.duration_seconds += seconds_to_add;
-}
-
-pub fn get_overtime(s: &State) -> u64 {
-    let elapsed: u64 = get_elapsed(s).as_secs();
-
-    // actual elapsed time - planned duration
-    // saturating_sub keeps overtime at 0 until we exceed the duration
-    return elapsed.saturating_sub(s.duration_seconds);
-}
-
-pub fn next_block(s: &mut State, tx: &mut Tx) {
-    if (!s.is_break) {
-        // currently working
-        s.is_break = true;
-    } else {
-        // currently on break
-        s.is_break = false;
-
-        if s.block_number == 4 {
-            // resetting
-            s.block_number = 1;
-        } else {
-            s.block_number += 1;
-        }
-    }
-
-    reset_timer(s);
-
-    // automatically starting count
-    start_timer(s);
-    tx.request_poll();
 }
