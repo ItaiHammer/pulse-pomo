@@ -58,3 +58,11 @@ pub static MUTE_ICON: Icon = Icon {
     view: DEFAULT_ICON_VIEW_SIZE,
     body: MUTE_SVG,
 };
+
+// exit icon
+const EXIT_SVG: &str = include_str!("assets/icons/exit.svg");
+pub static EXIT_ICON: Icon = Icon {
+    name: "exit",
+    view: DEFAULT_ICON_VIEW_SIZE,
+    body: EXIT_SVG,
+};

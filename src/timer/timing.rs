@@ -12,10 +12,10 @@ pub fn get_elapsed(s: &State) -> Duration {
     // accumulated time + time since the timer was last resumed
 
     if let Some(inst) = s.started_at {
-        return s.elapsed + inst.elapsed();
+        return s.accumulated_elapsed + inst.elapsed();
     }
 
-    return s.elapsed;
+    return s.accumulated_elapsed;
 }
 
 pub fn get_remaining(s: &State) -> u64 {
@@ -47,9 +47,9 @@ pub(super) fn start_timer(s: &mut State) {
     s.started_at = Some(Instant::now());
 }
 
-fn pause_timer(s: &mut State) {
+pub(super) fn pause_timer(s: &mut State) {
     // save the total elapsed time before removing the starting reference
-    s.elapsed = get_elapsed(s);
+    s.accumulated_elapsed = get_elapsed(s);
     s.started_at = None;
 }
 
@@ -66,7 +66,7 @@ pub fn reset_timer(s: &mut State) {
     };
 
     s.duration_seconds = duration;
-    s.elapsed = Duration::from_secs(0);
+    s.accumulated_elapsed = Duration::from_secs(0);
 
     s.started_at = if is_running(s) {
         Some(Instant::now())

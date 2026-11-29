@@ -1,10 +1,8 @@
 use rune::{Key, KeyEvent, Tx};
-use std::sync::LazyLock;
 
 // mods
 use crate::state::State;
-
-use crate::timer::{add_minute, get_remaining, next_block, reset_timer, toggle_timer};
+use crate::views::get_active_view;
 
 pub struct Shortcut {
     pub key: Key,
@@ -13,57 +11,16 @@ pub struct Shortcut {
     pub action: fn(&mut State, &mut Tx),
 }
 
-pub static SHORTCUTS: LazyLock<Vec<Shortcut>> = LazyLock::new(|| {
-    vec![
-        // up arrow -> +1 min
-        Shortcut {
-            key: Key::Up,
-            keycap: "↑",
-            label: "+1 min",
-            action: |s, _tx| add_minute(s),
-        },
-        // space bar -> pause/resume
-        Shortcut {
-            key: Key::Text(String::from(" ")),
-            keycap: "Space",
-            label: "Pause/Resume",
-            action: toggle_timer,
-        },
-        // left arrow -> reset
-        Shortcut {
-            key: Key::Left,
-            keycap: "←",
-            label: "Reset",
-            action: |s, _tx| reset_timer(s),
-        },
-        // s key -> skip
-        Shortcut {
-            key: Key::Text(String::from("s")),
-            keycap: "S",
-            label: "Skip",
-            action: next_block,
-        },
-        // enter key -> continue to the next block
-        Shortcut {
-            key: Key::Enter,
-            keycap: "Enter",
-            label: "Next",
-            action: |s, tx| {
-                // only continue if the current block is complete
-                if get_remaining(s) == 0 {
-                    next_block(s, tx);
-                }
-            },
-        },
-    ]
-});
-
 pub fn on_key(s: &mut State, event: &KeyEvent, tx: &mut Tx) -> bool {
+    // preventing key holding
     if tx.key_repeat() {
         return true;
     }
 
-    for shortcut in SHORTCUTS.iter() {
+    // use the active view's shortcuts
+    let active_view = get_active_view(s);
+
+    for shortcut in active_view.shortcuts.iter() {
         if shortcut.key == event.key {
             s.pressed_key = Some(shortcut.key.clone());
 

@@ -1,10 +1,15 @@
 use rune::Tx;
 
 // mods
+use super::session::record_block;
 use super::timing::{reset_timer, start_timer};
 use crate::state::State;
 
 pub fn next_block(s: &mut State, tx: &mut Tx) {
+    // agregate totals
+    record_block(s);
+
+    // update block info
     if !s.is_break {
         // currently working
         s.is_break = true;

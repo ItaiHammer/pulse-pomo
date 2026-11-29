@@ -12,8 +12,8 @@ pub const DEFAULT_LONG_BREAK_DURATION: u64 = 15 * 60; // 15 min; in seconds
 
 pub struct State {
     // current block timing
-    pub duration_seconds: u64,       // total duration of the current block
-    pub elapsed: Duration,           // accumulated time
+    pub duration_seconds: u64, // total duration of the current block
+    pub accumulated_elapsed: Duration, // accumulated time
     pub started_at: Option<Instant>, // when the timer was last started/resumed
     pub last_displayed_second: u64,
 
@@ -25,6 +25,9 @@ pub struct State {
     pub work_duration: u64,
     pub break_duration: u64,
     pub long_break_duration: u64,
+
+    // session state
+    pub session_ended: bool,
 
     // session statistics
     pub total_focus: Duration,
@@ -47,7 +50,7 @@ pub struct State {
 pub fn initial_state() -> State {
     return State {
         duration_seconds: DEFAULT_WORK_DURATION, // for now only uses default; will add custom options later
-        elapsed: Duration::from_secs(0),
+        accumulated_elapsed: Duration::from_secs(0),
         started_at: None,
         last_displayed_second: 0,
         is_break: false,
@@ -55,6 +58,7 @@ pub fn initial_state() -> State {
         work_duration: DEFAULT_WORK_DURATION,
         break_duration: DEFAULT_BREAK_DURATION,
         long_break_duration: DEFAULT_LONG_BREAK_DURATION,
+        session_ended: false,
         total_focus: Duration::from_secs(0),
         total_break: Duration::from_secs(0),
         total_focus_overtime: Duration::from_secs(0),

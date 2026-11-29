@@ -4,14 +4,17 @@ use rune::{El, row};
 mod hint;
 mod keycap;
 
-use crate::keyboard::SHORTCUTS;
 use crate::state::State;
+use crate::views::get_active_view;
 use hint::hint;
 
 pub fn keyboard_hints(s: &State) -> El {
     let mut hints_row = row().center().gap(10.0);
 
-    for shortcut in SHORTCUTS.iter() {
+    // use the active view's hints
+    let active_view = get_active_view(s);
+
+    for shortcut in active_view.shortcuts.iter() {
         let pressed: bool = if let Some(value) = &s.pressed_key {
             value == &shortcut.key
         } else {
