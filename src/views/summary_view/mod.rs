@@ -107,7 +107,7 @@ fn summary_el(s: &State, _: &mut Cx<State>) -> El {
 
     // root
     return col()
-        .key("timer-view")
+        .key("summary-view")
         .on_key_up(on_key_up)
         .w_full()
         .h_full()

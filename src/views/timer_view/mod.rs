@@ -2,10 +2,11 @@ use rune::{Cx, El, Key, col};
 use std::sync::LazyLock;
 
 // mods
+mod components;
+use components::{exit_button, mute_button, progress_bar, timer_controls, timer_display};
+
 use super::View;
-use crate::components::{
-    exit_button, keyboard_hints, mute_button, progress_bar, timer_controls, timer_display,
-};
+use crate::components::keyboard_hints;
 use crate::keyboard::{Shortcut, on_key_up};
 use crate::state::State;
 use crate::timer::{add_minute, end_session, get_remaining, next_block, reset_timer, toggle_timer};
@@ -79,7 +80,7 @@ fn timer_el(s: &State, _: &mut Cx<State>) -> El {
 
     // root
     let root: El = col()
-        .key("summary-view")
+        .key("timer-view")
         .on_key_up(on_key_up) // handling key releases
         .w_full()
         .h_full()
