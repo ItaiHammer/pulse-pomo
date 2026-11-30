@@ -35,18 +35,13 @@ I wanted to develop Pulse as a personal project to improve at Rust and learn the
 
 ## 🧩 Roadmap
 
-- [x] Functional countdown
-- [x] Reset and skip controls
-- [x] Keyboard shortcuts
-- [x] Overtime tracking
-- [x] Focus and break sessions
-- [x] Session statistics and summary
-- [x] Animated particle visualization
-- [ ] State-based orb animations and transitions
-- [ ] Procedural halftone smoke background
-- [ ] State-based background animations and transitions
-- [ ] Polished session summary with data visualizations
-- [ ] Procedural ambient music
+- [x] Core functionality
+- [x] Session tracking and statistics
+- [x] Animated orb visualization
+- [ ] State-based visual transitions
+- [ ] Procedural background visuals
+- [ ] Session summary page
+- [ ] Procedural ambient audio
 
 ---
 
