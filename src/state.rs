@@ -4,9 +4,11 @@ use std::time::{Duration, Instant};
 // mods
 use crate::audio::{DEFAULT_MUTED, DEFAULT_SFX_VOLUME, DEFAULT_VOLUME};
 use crate::theme::{Theme, dark_theme};
+use crate::views::OrbState;
 
 // constants
-pub const DEFAULT_WORK_DURATION: u64 = 25 * 60; // 25 min; in seconds
+// pub const DEFAULT_WORK_DURATION: u64 = 25 * 60; // 25 min; in seconds
+pub const DEFAULT_WORK_DURATION: u64 = 10; // 25 min; in seconds
 pub const DEFAULT_BREAK_DURATION: u64 = 5 * 60; // 5 min; in seconds
 pub const DEFAULT_LONG_BREAK_DURATION: u64 = 15 * 60; // 15 min; in seconds
 
@@ -38,6 +40,9 @@ pub struct State {
     // keyboard
     pub pressed_key: Option<Key>,
 
+    // orb
+    pub orb_state: OrbState,
+
     // audio
     pub is_muted: bool,
     pub volume: f32,
@@ -64,6 +69,7 @@ pub fn initial_state() -> State {
         total_focus_overtime: Duration::from_secs(0),
         total_break_overtime: Duration::from_secs(0),
         pressed_key: None,
+        orb_state: OrbState::new(),
         is_muted: DEFAULT_MUTED,
         volume: DEFAULT_VOLUME,
         sfx_volume: DEFAULT_SFX_VOLUME,

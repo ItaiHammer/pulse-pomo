@@ -3,6 +3,7 @@ use rune::{Cx, El};
 // mods
 mod summary_view;
 mod timer_view;
+pub use timer_view::OrbState;
 
 use summary_view::SUMMARY_VIEW;
 use timer_view::TIMER_VIEW;

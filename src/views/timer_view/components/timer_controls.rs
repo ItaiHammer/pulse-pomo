@@ -1,7 +1,7 @@
 use rune::{El, Icon, row};
 
 // mods
-use crate::components::button::{icon_button, primary_text_button, text_button};
+use crate::components::button::{IconPosition, icon_button, primary_text_button, text_button};
 use crate::icons::{PAUSE_ICON, PLAY_ICON, RESET_ICON, RIGHT_ARROW_ICON, SKIP_ICON};
 use crate::state::State;
 use crate::timer::{add_minute, get_remaining, is_running, next_block, reset_timer, toggle_timer};
@@ -30,9 +30,21 @@ pub fn timer_controls(s: &State) -> El {
             "Begin Break"
         };
 
-        primary_text_button(&s.theme, next_label, Some(&RIGHT_ARROW_ICON)).on_press_tx(next_block)
+        primary_text_button(
+            &s.theme,
+            next_label,
+            Some(&RIGHT_ARROW_ICON),
+            IconPosition::Right,
+        )
+        .on_press_tx(next_block)
     } else {
-        text_button(&s.theme, toggle_label, Some(toggle_icon)).on_press_tx(toggle_timer)
+        primary_text_button(
+            &s.theme,
+            toggle_label,
+            Some(toggle_icon),
+            IconPosition::Left,
+        )
+        .on_press_tx(toggle_timer)
     };
 
     // reset button

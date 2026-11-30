@@ -21,6 +21,7 @@ pub fn keycap(t: &Theme, key: &str, pressed: bool) -> El {
         .padding(4.0)
         .radius(3.0)
         .fill(background)
+        .border(1.0, t.primary.alpha(0.12))
         .center()
         .child(label)
         .motion(if pressed {

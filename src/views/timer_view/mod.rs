@@ -1,8 +1,9 @@
-use rune::{Cx, El, Key, col};
+use rune::{Cx, El, Key, col, el};
 use std::sync::LazyLock;
 
 // mods
 mod components;
+pub use components::OrbState;
 use components::{exit_button, mute_button, progress_bar, timer_controls, timer_display};
 
 use super::View;
@@ -97,6 +98,7 @@ fn timer_el(s: &State, _: &mut Cx<State>) -> El {
         .child(exit_button)
         .child(mute_button)
         .child(timer_display)
+        .child(el().h(20.0)) // for gap between orb and progress bar
         .child(progress_bar)
         .child(timer_controls)
         .child(keyboard_hints)

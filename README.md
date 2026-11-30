@@ -40,7 +40,7 @@ I wanted to develop Pulse as a personal project to improve at Rust and learn the
 - [x] Keyboard shortcuts
 - [x] Overtime tracking
 - [x] Focus and break sessions
-- [ ] Session statistics and summary
+- [x] Session statistics and summary
 - [ ] Animated particle visualization
 - [ ] Procedural ambient music
 

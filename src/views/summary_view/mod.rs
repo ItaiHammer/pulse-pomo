@@ -4,7 +4,7 @@ use std::time::Duration;
 
 // mods
 use super::View;
-use crate::components::button::{primary_text_button, text_button};
+use crate::components::button::{IconPosition, primary_text_button, text_button};
 use crate::components::keyboard_hints;
 use crate::keyboard::Shortcut;
 use crate::keyboard::on_key_up;
@@ -92,9 +92,11 @@ fn summary_el(s: &State, _: &mut Cx<State>) -> El {
         text_button(&s.theme, "Continue session", None).on_press_tx(continue_session);
 
     let new_session_button: El =
-        primary_text_button(&s.theme, "New session", None).on_press(|s: &mut State| {
-            new_session(s);
-        });
+        primary_text_button(&s.theme, "New session", None, IconPosition::Left).on_press(
+            |s: &mut State| {
+                new_session(s);
+            },
+        );
 
     let controls: El = row()
         .center()

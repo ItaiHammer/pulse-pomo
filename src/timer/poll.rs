@@ -1,5 +1,5 @@
 use rune::Tx;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 // mods
 use super::timing::{get_elapsed, is_running};
@@ -8,7 +8,21 @@ use crate::state::State;
 
 pub fn poll(s: &mut State, _: f64, tx: &mut Tx) -> bool {
     if is_running(s) {
-        tx.wake_after(Duration::from_millis(250));
+        let now: Instant = Instant::now();
+
+        // calculate time since the last animation update
+        if let Some(last_update) = s.orb_state.last_update {
+            let delta_time: f32 = now.duration_since(last_update).as_secs_f32();
+
+            s.orb_state.update(delta_time);
+        }
+
+        s.orb_state.last_update = Some(now);
+
+        tx.wake_after(Duration::from_millis(16));
+    } else {
+        // prevent animation jumps when resuming
+        s.orb_state.last_update = None;
     }
 
     let elapsed: u64 = get_elapsed(s).as_secs();
