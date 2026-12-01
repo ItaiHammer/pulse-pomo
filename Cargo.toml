@@ -16,3 +16,6 @@ naga = { git = "https://github.com/anomalyco/rune", rev = "df2e20e81fe3c0c5892f0
 accesskit_windows = { git = "https://github.com/anomalyco/rune", rev = "df2e20e81fe3c0c5892f0ea37982dd44beb10bfb" }
 accesskit_macos = { git = "https://github.com/anomalyco/rune", rev = "df2e20e81fe3c0c5892f0ea37982dd44beb10bfb" }
 accesskit_atspi_common = { git = "https://github.com/anomalyco/rune", rev = "df2e20e81fe3c0c5892f0ea37982dd44beb10bfb" }
+
+[build-dependencies]
+winresource = { version = "0.1.34", default-features = false }
