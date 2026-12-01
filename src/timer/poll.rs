@@ -7,14 +7,17 @@ use crate::audio::{BLOCK_COMPLETE_SFX, play_sfx};
 use crate::state::State;
 
 pub fn poll(s: &mut State, _: f64, tx: &mut Tx) -> bool {
-    if is_running(s) {
+    let running: bool = is_running(s);
+
+    // continue polling until the timer is not running and the pause animation finishes
+    if running || s.orb_state.pause_progress < 1.0 {
         let now: Instant = Instant::now();
 
         // calculate time since the last animation update
         if let Some(last_update) = s.orb_state.last_update {
             let delta_time: f32 = now.duration_since(last_update).as_secs_f32();
 
-            s.orb_state.update(delta_time);
+            s.orb_state.update(delta_time, running);
         }
 
         s.orb_state.last_update = Some(now);

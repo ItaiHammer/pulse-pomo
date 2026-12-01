@@ -4,13 +4,14 @@ use std::time::Instant;
 use super::particle::Particle;
 use super::{
     ANGULAR_FALLOFF, GRID_SIZE, MAX_PARTICLE_SIZE, MIN_PARTICLE_SIZE, ORB_SIZE, RADIAL_FALLOFF,
-    ROTATION, ROTATION_SPEED,
+    ROTATION, ROTATION_SPEED, TRANSITION_DURATION,
 };
 
 pub struct OrbState {
     pub rotation: f32,
     pub particles: Vec<Particle>,
     pub last_update: Option<Instant>,
+    pub pause_progress: f32, // pause/play animation progress var
 }
 
 impl OrbState {
@@ -57,7 +58,7 @@ impl OrbState {
                 let particle: Particle = Particle::new(center_x, center_y, angle, radial_shading);
 
                 // initialize the live particle dimensions
-                particle.update_size(particle_size);
+                particle.update_size(MIN_PARTICLE_SIZE);
 
                 particles.push(particle);
             }
@@ -67,10 +68,23 @@ impl OrbState {
             rotation: ROTATION,
             particles,
             last_update: None,
+            pause_progress: 1.0,
         };
     }
 
-    pub fn update(&mut self, delta_time: f32) {
+    pub fn update(&mut self, delta_time: f32, running: bool) {
+        // calculate pause transition progress
+        let progress_delta: f32 = delta_time / TRANSITION_DURATION;
+
+        if running {
+            self.pause_progress -= progress_delta;
+        } else {
+            self.pause_progress += progress_delta;
+        }
+
+        // keep progress between 0 and 1
+        self.pause_progress = self.pause_progress.clamp(0.0, 1.0);
+
         // update rotation based on elapsed time
         self.rotation = (self.rotation + ROTATION_SPEED * delta_time) % 360.0;
 
@@ -82,7 +96,8 @@ impl OrbState {
                 .powf(ANGULAR_FALLOFF);
 
             // scale particle size based on shading
-            let shading: f32 = angular_shading * particle.radial_shading;
+            let shading: f32 =
+                angular_shading * particle.radial_shading * (1.0 - self.pause_progress);
             let particle_size: f32 =
                 MIN_PARTICLE_SIZE + (MAX_PARTICLE_SIZE - MIN_PARTICLE_SIZE) * shading;
 
