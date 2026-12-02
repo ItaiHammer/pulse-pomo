@@ -32,6 +32,12 @@ fn main() {
 
     app.min_size = Some((400.0, 500.0));
 
+    // fonts
+    app.fonts = &[include_bytes!(
+        "assets/fonts/geist-mono/GeistMono[wght].ttf"
+    )];
+    app.families = ("Geist Mono", "Geist Mono");
+
     app.poll = Some(poll);
     app.on_key = Some(on_key);
 

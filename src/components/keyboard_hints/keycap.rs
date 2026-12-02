@@ -3,7 +3,7 @@ use rune::{El, Family, Spring, TextStyle, el, text, tok::motion};
 use crate::theme::Theme;
 
 pub fn keycap(t: &Theme, key: &str, pressed: bool) -> El {
-    let style = TextStyle::new(12.0, 500.0).family(Family::SystemMono);
+    let style = TextStyle::new(12.0, 500.0).family(Family::Mono);
 
     let background = if pressed { t.muted } else { t.surface };
 

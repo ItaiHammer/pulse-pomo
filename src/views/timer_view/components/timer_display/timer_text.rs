@@ -12,13 +12,14 @@ pub fn timer_text(s: &State) -> El {
     let seconds: u64 = remaining % 60;
 
     // container
-    let container: El = col().center().gap(0.0).child(el().h(17.5)); // adding a child gap to balance out the height from the overtime text
+    let container: El = col().center().gap(0.0).child(el().h(20.0)); // adding a child gap to balance out the height from the overtime text
 
     // timer text
-    let timer_text_style: TextStyle = TextStyle::new(75.9, 500.0)
-        .family(Family::SystemMono)
+    let timer_text_style: TextStyle = TextStyle::new(75.9, 600.0)
+        .family(Family::Mono)
         .tracking(-4.125)
-        .lh(75.9);
+        .lh(75.9)
+        .features("'ss09' 1");
 
     let timer_text: El = text(format!("{:02}:{:02}", minutes, seconds))
         .color(s.theme.primary)
@@ -26,9 +27,10 @@ pub fn timer_text(s: &State) -> El {
         .shadow(0.0, 20.0, s.theme.background.alpha(0.7));
 
     // overtime text
-    let overtime_text_style: TextStyle = TextStyle::new(14.0, 500.0)
-        .family(Family::SystemMono)
-        .tracking(-0.25);
+    let overtime_text_style: TextStyle = TextStyle::new(15.0, 500.0)
+        .family(Family::Mono)
+        .tracking(-0.25)
+        .features("'ss09' 1");
 
     let overtime_text: El = text(format!("+{:02}:{:02}", overtime / 60, overtime % 60))
         .color(s.theme.primary.alpha(0.8))

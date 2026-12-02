@@ -12,7 +12,7 @@ pub fn block_indicator(s: &State) -> El {
     // block text
     let block_label: &str = if s.is_break { "Break" } else { "Focus" };
 
-    let block_text_style: TextStyle = TextStyle::new(14.0, 400.0).family(Family::SystemMono);
+    let block_text_style: TextStyle = TextStyle::new(15.0, 400.0).family(Family::Mono);
 
     let block_text: El = text(format!("{} Session {}/4", block_label, s.block_number))
         .color(s.theme.secondary)

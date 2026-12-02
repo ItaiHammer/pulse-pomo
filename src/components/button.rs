@@ -36,7 +36,7 @@ fn colored_text_button(
     foreground: Color,
     icon_position: IconPosition,
 ) -> El {
-    let style: TextStyle = TextStyle::new(15.0, 400.0).family(Family::SystemMono);
+    let style: TextStyle = TextStyle::new(15.0, 400.0).family(Family::Mono);
 
     let mut button_element: El = base_button(t).fill(background);
 

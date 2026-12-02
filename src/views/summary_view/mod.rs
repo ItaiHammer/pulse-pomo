@@ -51,13 +51,13 @@ fn summary_el(s: &State, _: &mut Cx<State>) -> El {
     let total_duration: Duration = s.total_focus + s.total_break;
 
     // text styles
-    let title_style: TextStyle = TextStyle::new(14.0, 400.0).family(Family::SystemMono);
+    let title_style: TextStyle = TextStyle::new(14.0, 400.0).family(Family::Mono);
 
     let total_style: TextStyle = TextStyle::new(46.0, 500.0)
-        .family(Family::SystemMono)
+        .family(Family::Mono)
         .tracking(-2.0);
 
-    let stats_style: TextStyle = TextStyle::new(15.0, 400.0).family(Family::SystemMono);
+    let stats_style: TextStyle = TextStyle::new(15.0, 400.0).family(Family::Mono);
 
     // session title
     let title: El = text("SESSION SUMMARY")

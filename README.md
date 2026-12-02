@@ -73,3 +73,4 @@ Pulse is licensed under the [MIT License](LICENSE).
 ### Third-Party Assets
 
 - Uses [Tabler Icons](https://tabler.io/icons), licensed under the [MIT License](https://github.com/tabler/tabler-icons/blob/main/LICENSE)
+- Uses [Geist Mono](https://github.com/vercel/geist-font), licensed under the [SIL Open Font License 1.1](https://github.com/vercel/geist-font/blob/main/OFL.txt)
