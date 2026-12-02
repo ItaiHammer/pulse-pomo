@@ -1,0 +1,47 @@
+name: CI
+
+on:
+    push:
+    pull_request:
+
+jobs:
+    checks:
+        # run checks across all supported platforms
+        strategy:
+            fail-fast: false # keep going if one fails
+            matrix:
+                os: [windows-latest, macos-latest, ubuntu-latest]
+
+        runs-on: ${{ matrix.os }}
+
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v6
+
+            # required for Linux audio support
+            - name: Install Linux dependencies
+              if: runner.os == 'Linux'
+              run: |
+                  sudo apt-get update
+                  sudo apt-get install -y libasound2-dev pkg-config
+
+            - name: Install Rust
+              uses: dtolnay/rust-toolchain@stable
+              with:
+                  components: rustfmt, clippy
+
+            - name: Cache Rust dependencies
+              uses: Swatinem/rust-cache@v2
+
+            - name: Check formatting
+              run: cargo fmt --check
+
+            - name: Check compilation
+              run: cargo check
+
+            # run rust's linter to check for common bugs
+            - name: Run Clippy
+              run: cargo clippy
+
+            - name: Run tests
+              run: cargo test
